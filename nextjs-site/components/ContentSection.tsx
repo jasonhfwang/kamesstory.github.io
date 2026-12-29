@@ -6,7 +6,7 @@ import { useQuery } from "@tanstack/react-query";
 
 type ContentSectionProps = {
   title: string;
-  sectionType: "projects" | "specialities";
+  sectionType: "projects" | "specialities" | "pieces";
 };
 
 // Preset animation timings that feel random but are consistent
@@ -16,6 +16,7 @@ const animationPresets: Record<
 > = {
   projects: { breathe: 6.2, glow: 8.5, delay: -3.7 },
   specialities: { breathe: 7.8, glow: 9.3, delay: -6.1 },
+  pieces: { breathe: 5.4, glow: 10.7, delay: -2.3 },
 };
 
 type ContentItem = {
@@ -41,6 +42,10 @@ function markdownToHTML(text: string): string {
     .replace(
       /`([^`]+)`/g,
       '<code class="bg-muted/20 px-1.5 py-0.5 rounded text-[0.9em] font-mono">$1</code>'
+    )
+    .replace(
+      /\[([^\]]+)\]\((\/[^)]*)\)/g, // links within the site stay in this tab
+      '<a href="$2" class="text-accent hover:text-secondary transition-colors duration-150">$1</a>'
     )
     .replace(
       /\[([^\]]+)\]\(([^)]+)\)/g,

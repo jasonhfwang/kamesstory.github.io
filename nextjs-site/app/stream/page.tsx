@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function StreamPage() {
   return (
-    <main className="pt-12">
+    <main className="py-12">
       <div className="column surface">
         <p className="mb-8 text-sm">
           <Link href="/">Jason Wang</Link>
@@ -20,14 +20,10 @@ export default function StreamPage() {
           a little stream of idle &amp; quirky thoughts, flowing into the void.
         </p>
         <Stream thoughts={getThoughts()} />
+        {/* A plain link: /writing picks a new piece on every request. */}
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+        <a href="/writing">Read a longer piece →</a>
       </div>
-      <section className="deep">
-        <div className="column text-sm">
-          {/* A plain link: /writing picks a new piece on every request. */}
-          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-          <a href="/writing">Dive into a longer piece</a>
-        </div>
-      </section>
     </main>
   );
 }

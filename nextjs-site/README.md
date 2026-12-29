@@ -38,7 +38,7 @@ The landing page features three dynamic sections that randomly display content:
 
 1. **A Thing I've Worked On** - Projects (CalderaJS, Cohere, AbbyCare, etc.)
 2. **A Thing I Love Doing** - Specialities (U-Haul driving, hosting tea, jazz, etc.)
-3. **A Piece I've Written** - A random hand of three cards, each opening a full piece
+3. **A Piece I've Written** - A random piece: its title, one line, and a link to its page
 
 Content is stored as markdown files in the `content/` directory with frontmatter:
 
@@ -100,11 +100,11 @@ Each file should include frontmatter with a title and the content body.
 
 The mental model is water. **Pieces** are things you dive into; **the stream** is small thoughts that float past. There is deliberately no index of everything written. You get from one piece to the next by chance or by connection:
 
-- **Deal** (homepage): a random hand of cards that favors pieces the visitor hasn't read.
+- **The homepage card** shows a random piece and links out to it.
 - **Drift** (end of a piece): one piece that shares a theme, one that shares as little as possible, and one small thought.
 - **`/writing`** sends you to a random piece.
 
-`lib/serendipity.ts` holds those rules. What a visitor has read stays in their own browser.
+`lib/serendipity.ts` holds the drift rules.
 
 A piece looks like this:
 
@@ -112,7 +112,7 @@ A piece looks like this:
 ---
 title: "My Piece"
 date: 2026-12-29
-hook: "One line from the piece, shown on its card."
+hook: "One line from the piece, shown on the homepage card."
 currents: [travel, presence]
 draft: true
 ---

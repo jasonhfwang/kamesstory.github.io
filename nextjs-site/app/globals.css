@@ -123,7 +123,7 @@ a:hover {
   animation: spin-slow 0.5s linear infinite;
 }
 
-/* Writing: pieces, the hand of cards, and the stream */
+/* Writing: pieces and the stream */
 
 .column {
   max-width: 45rem;
@@ -140,107 +140,6 @@ a:hover {
     opacity: 0;
     transform: translateY(10px);
   }
-}
-
-.piece-card {
-  display: block;
-  height: 100%;
-  overflow: hidden;
-  background: var(--background);
-  border: 1px solid rgba(90, 112, 136, 0.2);
-  transition: box-shadow 0.3s ease, border-color 0.3s ease;
-}
-
-.piece-card:hover,
-.piece-card:focus-visible {
-  border-color: rgba(0, 136, 255, 0.4);
-  box-shadow: 0 0 18px 3px rgba(0, 136, 255, 0.18);
-  text-shadow: none;
-}
-
-.piece-cover {
-  overflow: hidden;
-  animation: breathe 8.7s ease-in-out infinite;
-}
-
-/* The hand: a loose fan of cards, stacked upright on small screens */
-.hand {
-  display: grid;
-  gap: 1rem;
-}
-
-.hand > li {
-  animation: deal 0.5s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
-}
-
-.hand > li:nth-child(2) {
-  animation-delay: 0.08s;
-}
-
-.hand > li:nth-child(3) {
-  animation-delay: 0.16s;
-}
-
-.hand-placeholder {
-  min-height: 16.5rem;
-}
-
-@keyframes deal {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-}
-
-@media (min-width: 640px) {
-  .hand {
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(0, 1fr);
-    gap: 0;
-    min-height: 16.5rem;
-  }
-
-  .hand > li {
-    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.3, 1);
-  }
-
-  .hand > li:nth-child(1) {
-    transform: rotate(-2deg);
-  }
-
-  .hand > li:nth-child(2) {
-    transform: translateY(-6px);
-    z-index: 1;
-  }
-
-  .hand > li:nth-child(3) {
-    transform: rotate(2deg);
-  }
-
-  .hand > li:hover,
-  .hand > li:focus-within {
-    transform: translateY(-12px);
-    z-index: 2;
-  }
-}
-
-.deal-button {
-  position: absolute;
-  top: 0;
-  right: 0;
-  padding: 0 0.25rem;
-  font-size: 1.25rem;
-  line-height: 1.75rem;
-  color: var(--accent);
-  cursor: pointer;
-}
-
-.deal-button:hover {
-  color: var(--secondary);
-}
-
-.deal-spin {
-  animation: spin-slow 0.5s ease-out;
 }
 
 /* Reading */
@@ -301,81 +200,6 @@ article .prose-water {
   background: var(--subtle);
 }
 
-/* The way down: the page fades from surface light into deep water */
-.deep {
-  margin-top: 5rem;
-  padding: 14rem 0 6rem;
-  color: #e6f6ff;
-  background: linear-gradient(
-    180deg,
-    rgba(124, 200, 255, 0) 0,
-    #a9dcff 5rem,
-    #2f98f5 10rem,
-    #0b4fb3 15rem,
-    #06245c 100%
-  );
-}
-
-.deep a:not(.piece-card) {
-  color: #7feaff;
-  border-bottom-color: currentColor;
-}
-
-.deep .piece-card {
-  border-color: rgba(127, 234, 255, 0.4);
-  box-shadow: 0 0 24px 2px rgba(0, 212, 255, 0.22);
-}
-
-.deep .piece-card:hover,
-.deep .piece-card:focus-visible {
-  box-shadow: 0 0 34px 6px rgba(0, 212, 255, 0.45);
-}
-
-/* A tow float sinks down the margin as you read. Decorative, so browsers
-   without scroll-driven animations simply don't show it. */
-.depth-line {
-  display: none;
-}
-
-@supports (animation-timeline: scroll()) {
-  @media (min-width: 1024px) {
-    .depth-line {
-      display: block;
-      position: fixed;
-      top: 15vh;
-      left: calc(50% - 26rem);
-      width: 1px;
-      height: 70vh;
-      background: linear-gradient(
-        180deg,
-        rgba(0, 212, 255, 0.15),
-        rgba(0, 136, 255, 0.55)
-      );
-    }
-
-    .depth-buoy {
-      position: absolute;
-      left: -4px;
-      width: 9px;
-      height: 13px;
-      border-radius: 5px;
-      background: var(--tertiary);
-      box-shadow: 0 0 10px 2px rgba(255, 140, 107, 0.45);
-      animation: sink linear both;
-      animation-timeline: scroll(root);
-    }
-  }
-}
-
-@keyframes sink {
-  from {
-    top: 0;
-  }
-  to {
-    top: calc(100% - 13px);
-  }
-}
-
 /* The stream */
 .thought {
   position: relative;
@@ -418,14 +242,7 @@ article .prose-water {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .surface,
-  .hand > li,
-  .deal-spin,
-  .piece-cover {
+  .surface {
     animation: none;
-  }
-
-  .hand > li {
-    transition: none;
   }
 }

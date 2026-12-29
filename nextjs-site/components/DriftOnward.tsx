@@ -1,56 +1,48 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { drift, type Piece, type Thought } from "@/lib/serendipity";
-import { getRead, markRead, useInBrowser } from "@/lib/browser";
-import PieceCard from "./PieceCard";
+import { useInBrowser } from "@/lib/browser";
 
 type Props = { from: Piece; pieces: Piece[]; thoughts: Thought[] };
 
 function Currents({ from, pieces, thoughts }: Props) {
-  const [{ near, far, thought }] = useState(() =>
-    drift(from, pieces, thoughts, getRead())
-  );
+  const [{ near, far, thought }] = useState(() => drift(from, pieces, thoughts));
 
   return (
-    <>
-      <div className="grid gap-6 sm:grid-cols-2">
-        {near && (
-          <PieceCard
-            piece={near.piece}
-            note={`a nearby current: ${near.shared[0]}`}
-          />
-        )}
-        {far && <PieceCard piece={far} note="a far shore" />}
-      </div>
-      {thought && (
-        <p className="mt-10 text-sm">
-          Or a small thought floating past:{" "}
-          <Link href={`/stream#${thought.slug}`}>{thought.title}</Link>
-        </p>
+    <ul className="space-y-2">
+      {near && (
+        <li>
+          Also about {near.shared[0]}:{" "}
+          <Link href={`/writing/${near.piece.slug}`}>{near.piece.title}</Link>
+        </li>
       )}
-    </>
+      {far && (
+        <li>
+          Somewhere else entirely:{" "}
+          <Link href={`/writing/${far.slug}`}>{far.title}</Link>
+        </li>
+      )}
+      {thought && (
+        <li>
+          A smaller thought:{" "}
+          <Link href={`/stream#${thought.slug}`}>{thought.title}</Link>
+        </li>
+      )}
+    </ul>
   );
 }
 
 export default function DriftOnward(props: Props) {
   const inBrowser = useInBrowser();
-  const { slug } = props.from;
-
-  useEffect(() => markRead(slug), [slug]);
 
   return (
-    <section className="deep">
-      <div className="column">
-        <h2 className="mb-6 text-lg font-display font-semibold tracking-tight">
-          Drift onward
-        </h2>
-        <div className="min-h-80">{inBrowser && <Currents {...props} />}</div>
-        <p className="mt-10 text-sm">
-          <Link href="/">Come up for air</Link>
-        </p>
-      </div>
+    <section className="mt-16 min-h-32">
+      <h2 className="mb-3 text-lg font-display font-semibold tracking-tight">
+        Drift onward
+      </h2>
+      {inBrowser && <Currents {...props} />}
     </section>
   );
 }

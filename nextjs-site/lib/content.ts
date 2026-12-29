@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
+import { getPieces } from "./writing";
 
 export type ContentItem = {
   title: string;
@@ -8,9 +9,18 @@ export type ContentItem = {
   slug: string;
 };
 
-export type SectionType = "projects" | "specialities";
+export type SectionType = "projects" | "specialities" | "pieces";
 
 export function getContentBySection(section: SectionType): ContentItem[] {
+  // A piece's card is a teaser that links out, never the piece itself.
+  if (section === "pieces") {
+    return getPieces().map(({ slug, title, hook }) => ({
+      slug,
+      title,
+      content: `**${title}:** ${hook} [Read it →](/writing/${slug})`,
+    }));
+  }
+
   const contentDirectory = path.join(process.cwd(), "content", section);
 
   // Check if directory exists

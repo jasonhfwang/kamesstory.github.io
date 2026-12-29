@@ -7,7 +7,11 @@ export async function GET(
 ) {
   const { sectionType } = await params;
 
-  if (sectionType !== "projects" && sectionType !== "specialities") {
+  if (
+    sectionType !== "projects" &&
+    sectionType !== "specialities" &&
+    sectionType !== "pieces"
+  ) {
     return NextResponse.json(
       { error: "Invalid section type" },
       { status: 400 }

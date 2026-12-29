@@ -3,7 +3,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import DriftOnward from "@/components/DriftOnward";
 import Prose from "@/components/Prose";
-import Water from "@/components/Water";
 import { getPieceBody, getPieces, getThoughts } from "@/lib/writing";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -33,18 +32,12 @@ export default async function PiecePage(props: Props) {
   });
 
   return (
-    <main className="pt-12">
-      <div className="depth-line" aria-hidden="true">
-        <div className="depth-buoy" />
-      </div>
+    <main className="py-12">
       <article className="column surface">
         <p className="mb-8 text-sm">
           <Link href="/">Jason Wang</Link>
         </p>
-        <div className="piece-cover">
-          <Water seed={piece.slug} className="block w-full h-44 sm:h-60" />
-        </div>
-        <h1 className="mt-8 text-3xl font-display font-bold tracking-tight text-balance">
+        <h1 className="text-3xl font-display font-bold tracking-tight text-balance">
           {piece.title}
         </h1>
         <p className="mt-2 mb-10 text-sm font-mono text-muted">
@@ -52,8 +45,8 @@ export default async function PiecePage(props: Props) {
           {piece.draft && " (draft, hidden on the live site)"}
         </p>
         <Prose>{getPieceBody(piece.slug)}</Prose>
+        <DriftOnward from={piece} pieces={getPieces()} thoughts={getThoughts()} />
       </article>
-      <DriftOnward from={piece} pieces={getPieces()} thoughts={getThoughts()} />
     </main>
   );
 }

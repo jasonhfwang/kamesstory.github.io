@@ -2,7 +2,7 @@
 title: "Open Water Swimming"
 date: 2024-11-29
 hook: "Nothing else in the world existed in that moment."
-currents: [water, presence, travel, san francisco]
+currents: [water, presence, travel, San Francisco]
 ---
 
 Growing up swimming in pools, I always envied bikers and runners — they got to move through the world, enjoying the scenery they passed. The world is full of storied races through epic landscapes — the New York Marathon, the Tour de France. Biking and running were fundamentally outward-facing, a communion with the world around us.

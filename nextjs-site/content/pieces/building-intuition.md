@@ -2,7 +2,7 @@
 title: "Building Intuition on Top of Systems"
 date: 2024-12-15
 hook: "I realized how differently I interpret the predicted arrival times of a train."
-currents: [systems, san francisco, instinct]
+currents: [systems, San Francisco, instinct]
 draft: true
 ---
 

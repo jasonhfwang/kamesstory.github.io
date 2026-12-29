@@ -11,23 +11,3 @@ export function useInBrowser(): boolean {
     () => false
   );
 }
-
-// Which pieces this visitor has opened. It never leaves their browser.
-const KEY = "pieces-read";
-
-export function getRead(): string[] {
-  try {
-    const read = JSON.parse(localStorage.getItem(KEY) ?? "[]");
-    return Array.isArray(read) ? read : [];
-  } catch {
-    return [];
-  }
-}
-
-export function markRead(slug: string) {
-  try {
-    localStorage.setItem(KEY, JSON.stringify([...new Set([...getRead(), slug])]));
-  } catch {
-    // Storage can be blocked. Dealing still works, it just forgets.
-  }
-}

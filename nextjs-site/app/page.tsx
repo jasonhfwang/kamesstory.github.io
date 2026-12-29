@@ -1,8 +1,7 @@
 import ContentSection from "@/components/ContentSection";
 import BioLink from "@/components/BioLink";
-import Hand from "@/components/Hand";
-import { getPieces } from "@/lib/writing";
 import Image from "next/image";
+import Link from "next/link";
 
 export default function Home() {
   return (
@@ -98,7 +97,11 @@ export default function Home() {
             title="A Thing I Love Doing"
             sectionType="specialities"
           />
-          <Hand pieces={getPieces()} />
+          <ContentSection title="A Piece I've Written" sectionType="pieces" />
+          <p className="text-sm text-muted">
+            Smaller, quirkier thoughts float by in{" "}
+            <Link href="/stream">the stream</Link> 🏞
+          </p>
         </div>
       </div>
     </main>
