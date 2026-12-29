@@ -38,7 +38,7 @@ The landing page features three dynamic sections that randomly display content:
 
 1. **A Thing I've Worked On** - Projects (CalderaJS, Cohere, AbbyCare, etc.)
 2. **A Thing I Love Doing** - Specialities (U-Haul driving, hosting tea, jazz, etc.)
-3. **A Piece I've Written** - A random piece: its title, one line, and a link to its page
+3. **A Piece I've Written** - A random post: its title, one line, and a link to its page
 
 Content is stored as markdown files in the `content/` directory with frontmatter:
 
@@ -98,9 +98,9 @@ Each file should include frontmatter with a title and the content body.
 
 ## Writing
 
-The mental model is water. **Pieces** are things you dive into; **the stream** is small thoughts that float past. There is deliberately no index of everything written. You get from one piece to the next by chance or by connection:
+The mental model is water. **Pieces** are things you dive into; **the stream** is small thoughts, all on one page. There is deliberately no index of everything written. You get from one piece to the next by chance or by connection:
 
-- **The homepage card** shows a random piece and links out to it.
+- **The homepage card** shows a random post and links out to it. The stream counts as one post.
 - **Drift** (end of a piece): one piece that shares a theme, one that shares as little as possible, and one small thought.
 - **`/writing`** sends you to a random piece.
 
@@ -118,7 +118,7 @@ draft: true
 ---
 ```
 
-`currents` are the themes that connect pieces and thoughts. `draft: true` hides a piece on the live site but shows it locally and on Vercel previews. A thought in the stream disappears once a piece with the same filename is visible, so thoughts can grow into pieces.
+`currents` are the themes that connect pieces and thoughts. `draft: true` hides a piece on the live site but shows it locally and on Vercel previews.
 
 ## Design System
 

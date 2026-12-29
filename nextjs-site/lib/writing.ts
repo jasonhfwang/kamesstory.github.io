@@ -5,11 +5,11 @@ import type { Piece, Thought } from "./serendipity";
 
 // Two kinds of writing, one folder each:
 //   content/pieces  things you dive into, one page per piece
-//   content/stream  small thoughts that float past on /stream
+//   content/stream  small thoughts, all together on /stream
 //
 // `draft: true` keeps something off the live site while still showing it
 // locally and on Vercel preview deployments.
-const showDrafts = process.env.VERCEL_ENV !== "production";
+export const showDrafts = process.env.VERCEL_ENV !== "production";
 
 function readFolder(folder: string) {
   const directory = path.join(process.cwd(), "content", folder);
@@ -40,16 +40,30 @@ export function getPieceBody(slug: string): string {
   return readFolder("pieces").find((piece) => piece.slug === slug)?.body ?? "";
 }
 
-// A thought that has grown into a piece of the same name leaves the stream.
 export function getThoughts(): Thought[] {
-  const grown = new Set(getPieces().map((piece) => piece.slug));
-  return readFolder("stream")
-    .filter(({ slug }) => !grown.has(slug))
-    .map(({ slug, data, body }) => ({
+  return readFolder("stream").map(({ slug, data, body }) => ({
+    slug,
+    title: data.title,
+    currents: data.currents ?? [],
+    body,
+  }));
+}
+
+// The stream is a post too: one page holding every small thought.
+export const STREAM = {
+  title: "The Stream",
+  hook: "A little stream of idle & quirky thoughts, flowing into the void.",
+};
+
+// Everything the homepage card can land on.
+export function getPosts(): { slug: string; title: string; hook: string; href: string }[] {
+  return [
+    { ...STREAM, slug: "stream", href: "/stream" },
+    ...getPieces().map(({ slug, title, hook }) => ({
       slug,
-      title: data.title,
-      currents: data.currents ?? [],
-      // Older thoughts open with their own title in bold; the stream shows it.
-      body: body.replace(/^\*\*[^*]+\*\*:?\s*/, ""),
-    }));
+      title,
+      hook,
+      href: `/writing/${slug}`,
+    })),
+  ];
 }

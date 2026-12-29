@@ -3,6 +3,7 @@
 import { useState, useEffect, useMemo } from "react";
 import { useScramble } from "use-scramble";
 import { useQuery } from "@tanstack/react-query";
+import Card, { type Timing } from "./Card";
 
 type ContentSectionProps = {
   title: string;
@@ -10,10 +11,7 @@ type ContentSectionProps = {
 };
 
 // Preset animation timings that feel random but are consistent
-const animationPresets: Record<
-  string,
-  { breathe: number; glow: number; delay: number }
-> = {
+const animationPresets: Record<string, Timing> = {
   projects: { breathe: 6.2, glow: 8.5, delay: -3.7 },
   specialities: { breathe: 7.8, glow: 9.3, delay: -6.1 },
   pieces: { breathe: 5.4, glow: 10.7, delay: -2.3 },
@@ -169,38 +167,26 @@ export default function ContentSection({
           </span>
         </button>
       </div>
-      <div className="relative">
-        {/* Second box underneath - implies more content */}
-        <div className="absolute inset-0 translate-x-2 translate-y-2 border border-muted/15 bg-accent/3"></div>
-
-        {/* Main box */}
-        <div
-          className="relative border border-muted/20 p-4 bg-background transition-shadow duration-300 hover:shadow-[0_0_18px_3px_rgba(0,136,255,0.15)]"
-          style={{
-            animation: `breathe ${timing.breathe}s ease-in-out infinite, subtle-glow ${timing.glow}s ease-in-out infinite`,
-            animationDelay: `${timing.delay}s, ${timing.delay * 0.8}s`,
-          }}
-        >
-          <div className="text-foreground leading-relaxed font-mono min-h-[1.5em]">
-            {processedContent.title && (
-              <>
-                <strong className="font-bold">{processedContent.title}</strong>
-                {processedContent.hasColon ? ": " : " "}
-              </>
-            )}
-            {isScrambling ? (
-              <span ref={ref} />
-            ) : (
-              <span
-                className="[&_a]:border-b [&_a]:border-accent"
-                dangerouslySetInnerHTML={{
-                  __html: markdownToHTML(processedContent.body),
-                }}
-              />
-            )}
-          </div>
+      <Card timing={timing}>
+        <div className="text-foreground leading-relaxed font-mono min-h-[1.5em]">
+          {processedContent.title && (
+            <>
+              <strong className="font-bold">{processedContent.title}</strong>
+              {processedContent.hasColon ? ": " : " "}
+            </>
+          )}
+          {isScrambling ? (
+            <span ref={ref} />
+          ) : (
+            <span
+              className="[&_a]:border-b [&_a]:border-accent"
+              dangerouslySetInnerHTML={{
+                __html: markdownToHTML(processedContent.body),
+              }}
+            />
+          )}
         </div>
-      </div>
+      </Card>
     </div>
   );
 }

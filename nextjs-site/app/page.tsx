@@ -1,7 +1,6 @@
 import ContentSection from "@/components/ContentSection";
 import BioLink from "@/components/BioLink";
 import Image from "next/image";
-import Link from "next/link";
 
 export default function Home() {
   return (
@@ -98,10 +97,6 @@ export default function Home() {
             sectionType="specialities"
           />
           <ContentSection title="A Piece I've Written" sectionType="pieces" />
-          <p className="text-sm text-muted">
-            Smaller, quirkier thoughts float by in{" "}
-            <Link href="/stream">the stream</Link> 🏞
-          </p>
         </div>
       </div>
     </main>

@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Stream from "@/components/Stream";
-import { getThoughts } from "@/lib/writing";
+import { getThoughts, showDrafts, STREAM } from "@/lib/writing";
 
 export const metadata: Metadata = {
-  title: "The stream · Jason Wang",
-  description: "A little stream of idle & quirky thoughts, flowing into the void.",
+  title: `${STREAM.title} · Jason Wang`,
+  description: STREAM.hook,
 };
 
 export default function StreamPage() {
@@ -15,14 +15,14 @@ export default function StreamPage() {
         <p className="mb-8 text-sm">
           <Link href="/">Jason Wang</Link>
         </p>
-        <h1 className="text-3xl font-display font-bold tracking-tight">the stream 🏞</h1>
-        <p className="mt-2 mb-12 text-muted">
-          a little stream of idle &amp; quirky thoughts, flowing into the void.
+        <h1 className="text-3xl font-display font-bold tracking-tight">{STREAM.title} 🏞</h1>
+        <p className="mt-2 mb-10 text-muted">
+          {STREAM.hook}
         </p>
-        <Stream thoughts={getThoughts()} />
+        <Stream thoughts={getThoughts()} canSwitch={showDrafts} />
         {/* A plain link: /writing picks a new piece on every request. */}
         {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-        <a href="/writing">Read a longer piece →</a>
+        <a href="/writing" className="inline-block mt-12">Read a longer piece →</a>
       </div>
     </main>
   );

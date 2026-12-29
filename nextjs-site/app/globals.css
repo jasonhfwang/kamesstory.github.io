@@ -176,6 +176,7 @@ article .prose-water {
 }
 
 .prose-water ol {
+  padding-left: 2.2em;
   list-style: decimal;
 }
 
@@ -201,44 +202,27 @@ article .prose-water {
 }
 
 /* The stream */
-.thought {
-  position: relative;
-  padding: 0 0 2.75rem 1.5rem;
-  border-left: 1px solid rgba(0, 136, 255, 0.25);
-  scroll-margin-top: 2rem;
-}
-
-.thought::before {
-  content: "";
-  position: absolute;
-  top: 0.5em;
-  left: -4px;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--secondary);
-  box-shadow: 0 0 8px 1px rgba(0, 212, 255, 0.5);
-}
-
-.thought-title {
-  color: var(--foreground);
-  border-bottom: 0;
-}
-
 .thought-folded {
-  max-height: 8.25em;
+  max-height: 4.9em;
   overflow: hidden;
-  mask-image: linear-gradient(180deg, #000 45%, transparent);
+  mask-image: linear-gradient(180deg, #000 40%, transparent);
 }
 
-.thought-more {
-  font-size: 0.875rem;
-  color: var(--accent);
-  cursor: pointer;
+.river {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.75rem;
+  margin-inline: -1.5rem;
+  padding: 1.25rem 1.5rem 1.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 1.5rem;
+  scrollbar-width: none;
 }
 
-.thought-more:hover {
-  color: var(--secondary);
+.river > li {
+  flex: 0 0 min(86%, 30rem);
+  scroll-snap-align: start;
 }
 
 @media (prefers-reduced-motion: reduce) {

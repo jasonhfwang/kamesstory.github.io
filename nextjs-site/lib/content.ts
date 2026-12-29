@@ -1,7 +1,7 @@
 import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
-import { getPieces } from "./writing";
+import { getPosts } from "./writing";
 
 export type ContentItem = {
   title: string;
@@ -12,12 +12,12 @@ export type ContentItem = {
 export type SectionType = "projects" | "specialities" | "pieces";
 
 export function getContentBySection(section: SectionType): ContentItem[] {
-  // A piece's card is a teaser that links out, never the piece itself.
+  // A post's card is a teaser that links out, never the post itself.
   if (section === "pieces") {
-    return getPieces().map(({ slug, title, hook }) => ({
+    return getPosts().map(({ slug, title, hook, href }) => ({
       slug,
       title,
-      content: `**${title}:** ${hook} [Read it →](/writing/${slug})`,
+      content: `**${title}:** ${hook} [Read it →](${href})`,
     }));
   }
 
