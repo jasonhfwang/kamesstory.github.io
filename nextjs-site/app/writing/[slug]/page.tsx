@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import DriftOnward from "@/components/DriftOnward";
+import PostPage from "@/components/PostPage";
 import Prose from "@/components/Prose";
 import { getPieceBody, getPieces, getThoughts } from "@/lib/writing";
 
@@ -32,21 +32,17 @@ export default async function PiecePage(props: Props) {
   });
 
   return (
-    <main className="py-12">
-      <article className="column surface">
-        <p className="mb-8 text-sm">
-          <Link href="/">Jason Wang</Link>
-        </p>
-        <h1 className="text-3xl font-display font-bold tracking-tight text-balance">
-          {piece.title}
-        </h1>
-        <p className="mt-2 mb-10 text-sm font-mono text-muted">
+    <PostPage
+      title={piece.title}
+      subtitle={
+        <span className="text-sm font-mono">
           {written}
           {piece.draft && " (draft, hidden on the live site)"}
-        </p>
-        <Prose>{getPieceBody(piece.slug)}</Prose>
-        <DriftOnward from={piece} pieces={getPieces()} thoughts={getThoughts()} />
-      </article>
-    </main>
+        </span>
+      }
+    >
+      <Prose>{getPieceBody(piece.slug)}</Prose>
+      <DriftOnward from={piece} pieces={getPieces()} thoughts={getThoughts()} />
+    </PostPage>
   );
 }

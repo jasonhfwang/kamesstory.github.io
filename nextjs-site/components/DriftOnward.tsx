@@ -27,7 +27,7 @@ function Currents({ from, pieces, thoughts }: Props) {
       {thought && (
         <li>
           A smaller thought:{" "}
-          <Link href={`/stream#${thought.slug}`}>{thought.title}</Link>
+          <Link href={`/mini-blog#${thought.slug}`}>{thought.title}</Link>
         </li>
       )}
     </ul>

@@ -29,7 +29,7 @@ nextjs-site/
     ├── projects/           # Project markdown files
     ├── specialities/       # Speciality markdown files
     ├── pieces/             # Full pieces, one page each at /writing/<slug>
-    └── stream/             # Small thoughts, shown on /stream
+    └── mini-blog/          # Small thoughts, shown on /mini-blog
 ```
 
 ## Content Sections
@@ -90,17 +90,17 @@ touch content/specialities/my-new-speciality.md
 # Add a new piece
 touch content/pieces/my-new-piece.md
 
-# Add a small thought to the stream
-touch content/stream/my-new-thought.md
+# Add a small thought to the mini blog
+touch content/mini-blog/my-new-thought.md
 ```
 
 Each file should include frontmatter with a title and the content body.
 
 ## Writing
 
-The mental model is water. **Pieces** are things you dive into; **the stream** is small thoughts, all on one page. There is deliberately no index of everything written. You get from one piece to the next by chance or by connection:
+The mental model is water. **Pieces** are things you dive into; **the mini blog** is small thoughts, all on one page. There is deliberately no index of everything written. You get from one piece to the next by chance or by connection:
 
-- **The homepage card** shows a random post and links out to it. The stream counts as one post.
+- **The homepage card** shows a random post and links out to it. The mini blog counts as one post.
 - **Drift** (end of a piece): one piece that shares a theme, one that shares as little as possible, and one small thought.
 - **`/writing`** sends you to a random piece.
 
