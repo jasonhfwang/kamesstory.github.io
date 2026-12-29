@@ -1,5 +1,7 @@
 import ContentSection from "@/components/ContentSection";
 import BioLink from "@/components/BioLink";
+import Hand from "@/components/Hand";
+import { getPieces } from "@/lib/writing";
 import Image from "next/image";
 
 export default function Home() {
@@ -96,7 +98,7 @@ export default function Home() {
             title="A Thing I Love Doing"
             sectionType="specialities"
           />
-          <ContentSection title="A Thought I've Had" sectionType="thoughts" />
+          <Hand pieces={getPieces()} />
         </div>
       </div>
     </main>

@@ -28,7 +28,8 @@ nextjs-site/
 └── content/
     ├── projects/           # Project markdown files
     ├── specialities/       # Speciality markdown files
-    └── thoughts/           # Thought/blog markdown files
+    ├── pieces/             # Full pieces, one page each at /writing/<slug>
+    └── stream/             # Small thoughts, shown on /stream
 ```
 
 ## Content Sections
@@ -37,7 +38,7 @@ The landing page features three dynamic sections that randomly display content:
 
 1. **A Thing I've Worked On** - Projects (CalderaJS, Cohere, AbbyCare, etc.)
 2. **A Thing I Love Doing** - Specialities (U-Haul driving, hosting tea, jazz, etc.)
-3. **A Thought I've Had** - Thoughts and blog entries
+3. **A Piece I've Written** - A random hand of three cards, each opening a full piece
 
 Content is stored as markdown files in the `content/` directory with frontmatter:
 
@@ -86,11 +87,38 @@ touch content/projects/my-new-project.md
 # Add a new speciality
 touch content/specialities/my-new-speciality.md
 
-# Add a new thought
-touch content/thoughts/my-new-thought.md
+# Add a new piece
+touch content/pieces/my-new-piece.md
+
+# Add a small thought to the stream
+touch content/stream/my-new-thought.md
 ```
 
 Each file should include frontmatter with a title and the content body.
+
+## Writing
+
+The mental model is water. **Pieces** are things you dive into; **the stream** is small thoughts that float past. There is deliberately no index of everything written. You get from one piece to the next by chance or by connection:
+
+- **Deal** (homepage): a random hand of cards that favors pieces the visitor hasn't read.
+- **Drift** (end of a piece): one piece that shares a theme, one that shares as little as possible, and one small thought.
+- **`/writing`** sends you to a random piece.
+
+`lib/serendipity.ts` holds those rules. What a visitor has read stays in their own browser.
+
+A piece looks like this:
+
+```markdown
+---
+title: "My Piece"
+date: 2026-12-29
+hook: "One line from the piece, shown on its card."
+currents: [travel, presence]
+draft: true
+---
+```
+
+`currents` are the themes that connect pieces and thoughts. `draft: true` hides a piece on the live site but shows it locally and on Vercel previews. A thought in the stream disappears once a piece with the same filename is visible, so thoughts can grow into pieces.
 
 ## Design System
 
@@ -112,7 +140,7 @@ Each file should include frontmatter with a title and the content body.
 
 ## Future Enhancements
 
-- Implement actual routing for section links (`/projects` as well as `/writing`). Each specific item within my randomized lists should link to something longer form, because the truth is I view a lot of these randomized things as important parts of myself.
+- Implement actual routing for section links (`/projects`). Each specific item within my randomized lists should link to something longer form, because the truth is I view a lot of these randomized things as important parts of myself.
 - Add individual content pages
 - Implement content filtering and search
 - Add transitions between random content selections

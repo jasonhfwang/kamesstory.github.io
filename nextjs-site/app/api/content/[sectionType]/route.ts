@@ -7,20 +7,14 @@ export async function GET(
 ) {
   const { sectionType } = await params;
 
-  if (
-    sectionType !== "projects" &&
-    sectionType !== "specialities" &&
-    sectionType !== "thoughts"
-  ) {
+  if (sectionType !== "projects" && sectionType !== "specialities") {
     return NextResponse.json(
       { error: "Invalid section type" },
       { status: 400 }
     );
   }
 
-  const content = getRandomContent(
-    sectionType as "projects" | "specialities" | "thoughts"
-  );
+  const content = getRandomContent(sectionType);
 
   if (!content) {
     return NextResponse.json({ error: "No content found" }, { status: 404 });

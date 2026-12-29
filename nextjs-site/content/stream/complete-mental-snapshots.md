@@ -1,5 +1,6 @@
 ---
 title: Complete Mental Snapshots
+currents: [presence, self]
 ---
 
 **Complete Mental Snapshots:** Capturing the quintessential essence of thoughts / attitudes / beliefs to remember far into the future is actually very difficult. It isn't as simple as writing thoughts down — there's underlying modes of perception and belief systems that change over time, and to fully contextualize thoughts you need to capture that hidden essence as well.
