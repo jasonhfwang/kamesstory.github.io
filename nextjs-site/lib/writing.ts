@@ -9,7 +9,7 @@ import type { Piece, Thought } from "./serendipity";
 //
 // `draft: true` keeps something off the live site while still showing it
 // locally and on Vercel preview deployments.
-export const showDrafts = process.env.VERCEL_ENV !== "production";
+const showDrafts = process.env.VERCEL_ENV !== "production";
 
 function readFolder(folder: string) {
   const directory = path.join(process.cwd(), "content", folder);

@@ -34,14 +34,11 @@ export default async function PiecePage(props: Props) {
   return (
     <PostPage
       title={piece.title}
-      subtitle={
-        <span className="text-sm font-mono">
-          {written}
-          {piece.draft && " (draft, hidden on the live site)"}
-        </span>
-      }
+      meta={piece.draft ? `${written} (draft, hidden on the live site)` : written}
     >
-      <Prose>{getPieceBody(piece.slug)}</Prose>
+      <div className="post-body post-end">
+        <Prose>{getPieceBody(piece.slug)}</Prose>
+      </div>
       <DriftOnward from={piece} pieces={getPieces()} thoughts={getThoughts()} />
     </PostPage>
   );

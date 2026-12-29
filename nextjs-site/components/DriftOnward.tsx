@@ -11,26 +11,26 @@ function Currents({ from, pieces, thoughts }: Props) {
   const [{ near, far, thought }] = useState(() => drift(from, pieces, thoughts));
 
   return (
-    <ul className="space-y-2">
+    <>
       {near && (
         <li>
-          Also about {near.shared[0]}:{" "}
+          <span className="post-label">Also about {near.shared[0]}</span>
           <Link href={`/writing/${near.piece.slug}`}>{near.piece.title}</Link>
         </li>
       )}
       {far && (
         <li>
-          Somewhere else entirely:{" "}
+          <span className="post-label">Somewhere else entirely</span>
           <Link href={`/writing/${far.slug}`}>{far.title}</Link>
         </li>
       )}
       {thought && (
         <li>
-          A smaller thought:{" "}
+          <span className="post-label">A smaller thought</span>
           <Link href={`/mini-blog#${thought.slug}`}>{thought.title}</Link>
         </li>
       )}
-    </ul>
+    </>
   );
 }
 
@@ -38,11 +38,9 @@ export default function DriftOnward(props: Props) {
   const inBrowser = useInBrowser();
 
   return (
-    <section className="mt-16 min-h-32">
-      <h2 className="mb-3 text-lg font-display font-semibold tracking-tight">
-        Drift onward
-      </h2>
-      {inBrowser && <Currents {...props} />}
+    <section className="passage">
+      <h2>Drift onward</h2>
+      <ul className="onward min-h-32">{inBrowser && <Currents {...props} />}</ul>
     </section>
   );
 }

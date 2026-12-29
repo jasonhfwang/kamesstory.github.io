@@ -122,21 +122,7 @@ draft: true
 
 ## Design System
 
-**Colors (Humanist Oceanic Tech)**:
-
-- Background: `#f7f9fc` with subtle gradient (warm ocean sky)
-- Foreground: `#0a1628` (deep water navy)
-- Accent: `#0088ff` (warm ocean blue)
-- Secondary: `#00d4ff` (bright aqua cyan)
-- Tertiary: `#ff8c6b` (warm coral - humanist touch)
-- Muted: `#5a7088` (warm gray-blue)
-
-**Typography**:
-
-- Display/Headings: Space Grotesk (geometric, futuristic)
-- Body: Inter (modern sans-serif)
-- Code/Mono: IBM Plex Mono
-- Base size: 15px
+See [STYLE.md](STYLE.md).
 
 ## Future Enhancements
 
