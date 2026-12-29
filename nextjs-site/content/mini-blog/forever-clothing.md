@@ -1,5 +1,6 @@
 ---
 title: Forever Clothing
+currents: [self, craft]
 ---
 
 **Forever Clothing:** I used to chase timeless fashion by sticking to high-quality basics, thinking I was above trends. But diving deeper into fashion made me realize I feel best when I take what's good from trends while reflecting who I actually am. Streetwear is a great example — while I don't vibe with the grungy edge, I love how it feels rebellious and plays with form and silhouettes.

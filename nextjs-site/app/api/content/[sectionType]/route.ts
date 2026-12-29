@@ -10,7 +10,7 @@ export async function GET(
   if (
     sectionType !== "projects" &&
     sectionType !== "specialities" &&
-    sectionType !== "thoughts"
+    sectionType !== "pieces"
   ) {
     return NextResponse.json(
       { error: "Invalid section type" },
@@ -18,9 +18,7 @@ export async function GET(
     );
   }
 
-  const content = getRandomContent(
-    sectionType as "projects" | "specialities" | "thoughts"
-  );
+  const content = getRandomContent(sectionType);
 
   if (!content) {
     return NextResponse.json({ error: "No content found" }, { status: 404 });

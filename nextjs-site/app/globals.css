@@ -13,6 +13,7 @@ html {
   --tertiary: #ff8c6b;
   --info: #00d4ff;
   --warning: #ff9966;
+  --deep: #022480;
   --subtle: #e5f0fa;
   --muted: #5a7088;
 }
@@ -121,4 +122,238 @@ a:hover {
 
 .animate-spin-slow {
   animation: spin-slow 0.5s linear infinite;
+}
+
+/* Posts. See STYLE.md for the reasoning. */
+
+.post-page {
+  min-height: 100vh;
+  padding: 3rem 1.5rem 7rem;
+  background: #fff;
+}
+
+.post-page ::selection {
+  background: rgba(0, 212, 255, 0.28);
+}
+
+/* The same 42rem as the homepage, so the left edge never moves */
+.post {
+  max-width: 42rem;
+  margin-inline: auto;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  animation: surface 0.6s ease-out both;
+}
+
+.post > *,
+.prose {
+  max-width: 38rem;
+}
+
+@keyframes surface {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.post :is(h1, h2, h3) {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--deep);
+  text-wrap: balance;
+}
+
+.post h1 {
+  margin-top: 3.5rem;
+  font-size: 2.125rem;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.post :is(h2, h3) {
+  font-size: 1.3125rem;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+
+.post-back,
+.post-meta,
+.post-label {
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+.post-back a {
+  color: inherit;
+  border-bottom-color: transparent;
+}
+
+.post-back a:hover {
+  color: var(--accent);
+}
+
+.post-meta {
+  margin-top: 0.875rem;
+}
+
+.post-body {
+  margin-top: 3rem;
+}
+
+/* A named passage: a thought, or "drift onward" */
+.passage + .passage,
+.post-body + .passage {
+  margin-top: 4.5rem;
+}
+
+.passage > :is(h2, h3) {
+  margin-bottom: 0.625rem;
+}
+
+.passage {
+  scroll-margin-top: 2rem;
+}
+
+.prose {
+  overflow-wrap: break-word;
+}
+
+.prose p {
+  white-space: pre-line;
+}
+
+.prose > * + * {
+  margin-top: 1.1em;
+}
+
+.prose > :is(h2, h3) {
+  margin-top: 2.75rem;
+}
+
+.prose > :is(h2, h3) + * {
+  margin-top: 0.5rem;
+}
+
+.prose :is(ul, ol) {
+  padding-left: 1.5em;
+}
+
+.prose ul {
+  list-style: disc;
+}
+
+.prose ol {
+  list-style: decimal;
+}
+
+.prose li + li {
+  margin-top: 0.4em;
+}
+
+.prose li::marker {
+  color: var(--muted);
+}
+
+.prose blockquote {
+  padding-left: 1.5em;
+  color: var(--muted);
+}
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+}
+
+/* The tow float */
+.post-end .prose > :last-child::after {
+  content: "";
+  display: inline-block;
+  width: 0.5em;
+  height: 0.5em;
+  margin-left: 0.5em;
+  background: var(--tertiary);
+}
+
+.onward {
+  display: grid;
+  gap: 1rem;
+}
+
+.onward .post-label {
+  display: block;
+}
+
+@media (min-width: 80rem) {
+  .post-page {
+    padding-top: 6rem;
+  }
+
+  .post {
+    position: relative;
+    max-width: min(42rem, 50%); /* the homepage column at this size */
+    font-size: 1.125rem;
+  }
+
+  .post h1 {
+    margin-top: 0;
+    font-size: 3rem;
+    line-height: 1.05;
+  }
+
+  .post :is(h2, h3) {
+    font-size: 1.125rem;
+    line-height: 1.65;
+  }
+
+  .post-back {
+    position: absolute;
+    top: 1.1rem;
+    left: -15rem;
+  }
+
+  .post-body {
+    margin-top: 4rem;
+  }
+
+  /* Names hang in the margin */
+  .passage {
+    display: grid;
+    grid-template-columns: 12rem 38rem;
+    column-gap: 3rem;
+    max-width: none;
+    margin-left: -15rem;
+  }
+
+  .passage > :is(h2, h3) {
+    position: sticky;
+    top: 2rem;
+    align-self: start;
+    margin-bottom: 0;
+    line-height: 1.35;
+    padding-top: 0.15em;
+  }
+
+  .prose {
+    position: relative;
+  }
+
+  .prose > :is(h2, h3) {
+    position: absolute;
+    left: -15rem;
+    width: 12rem;
+    margin-top: 2.5rem;
+    line-height: 1.35;
+    padding-top: 0.15em;
+  }
+
+  .prose > :is(h2, h3) + * {
+    margin-top: 2.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .post {
+    animation: none;
+  }
 }

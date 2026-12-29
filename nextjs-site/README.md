@@ -28,7 +28,8 @@ nextjs-site/
 └── content/
     ├── projects/           # Project markdown files
     ├── specialities/       # Speciality markdown files
-    └── thoughts/           # Thought/blog markdown files
+    ├── pieces/             # Full pieces, one page each at /writing/<slug>
+    └── mini-blog/          # Small thoughts, shown on /mini-blog
 ```
 
 ## Content Sections
@@ -37,7 +38,7 @@ The landing page features three dynamic sections that randomly display content:
 
 1. **A Thing I've Worked On** - Projects (CalderaJS, Cohere, AbbyCare, etc.)
 2. **A Thing I Love Doing** - Specialities (U-Haul driving, hosting tea, jazz, etc.)
-3. **A Thought I've Had** - Thoughts and blog entries
+3. **A Piece I've Written** - A random post: its title, one line, and a link to its page
 
 Content is stored as markdown files in the `content/` directory with frontmatter:
 
@@ -86,33 +87,46 @@ touch content/projects/my-new-project.md
 # Add a new speciality
 touch content/specialities/my-new-speciality.md
 
-# Add a new thought
-touch content/thoughts/my-new-thought.md
+# Add a new piece
+touch content/pieces/my-new-piece.md
+
+# Add a small thought to the mini blog
+touch content/mini-blog/my-new-thought.md
 ```
 
 Each file should include frontmatter with a title and the content body.
 
+## Writing
+
+The mental model is water. **Pieces** are things you dive into; **the mini blog** is small thoughts, all on one page. There is deliberately no index of everything written. You get from one piece to the next by chance or by connection:
+
+- **The homepage card** shows a random post and links out to it. The mini blog counts as one post.
+- **Drift** (end of a piece): one piece that shares a theme, one that shares as little as possible, and one small thought.
+- **`/writing`** sends you to a random piece.
+
+`lib/serendipity.ts` holds the drift rules.
+
+A piece looks like this:
+
+```markdown
+---
+title: "My Piece"
+date: 2026-12-29
+hook: "One line from the piece, shown on the homepage card."
+currents: [travel, presence]
+draft: true
+---
+```
+
+`currents` are the themes that connect pieces and thoughts. `draft: true` hides a piece on the live site but shows it locally and on Vercel previews.
+
 ## Design System
 
-**Colors (Humanist Oceanic Tech)**:
-
-- Background: `#f7f9fc` with subtle gradient (warm ocean sky)
-- Foreground: `#0a1628` (deep water navy)
-- Accent: `#0088ff` (warm ocean blue)
-- Secondary: `#00d4ff` (bright aqua cyan)
-- Tertiary: `#ff8c6b` (warm coral - humanist touch)
-- Muted: `#5a7088` (warm gray-blue)
-
-**Typography**:
-
-- Display/Headings: Space Grotesk (geometric, futuristic)
-- Body: Inter (modern sans-serif)
-- Code/Mono: IBM Plex Mono
-- Base size: 15px
+See [STYLE.md](STYLE.md).
 
 ## Future Enhancements
 
-- Implement actual routing for section links (`/projects` as well as `/writing`). Each specific item within my randomized lists should link to something longer form, because the truth is I view a lot of these randomized things as important parts of myself.
+- Implement actual routing for section links (`/projects`). Each specific item within my randomized lists should link to something longer form, because the truth is I view a lot of these randomized things as important parts of myself.
 - Add individual content pages
 - Implement content filtering and search
 - Add transitions between random content selections

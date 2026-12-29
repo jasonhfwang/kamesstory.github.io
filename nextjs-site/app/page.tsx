@@ -96,7 +96,7 @@ export default function Home() {
             title="A Thing I Love Doing"
             sectionType="specialities"
           />
-          <ContentSection title="A Thought I've Had" sectionType="thoughts" />
+          <ContentSection title="A Piece I've Written" sectionType="pieces" />
         </div>
       </div>
     </main>

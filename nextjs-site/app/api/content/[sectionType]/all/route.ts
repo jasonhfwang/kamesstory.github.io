@@ -10,7 +10,7 @@ export async function GET(
   if (
     sectionType !== "projects" &&
     sectionType !== "specialities" &&
-    sectionType !== "thoughts"
+    sectionType !== "pieces"
   ) {
     return NextResponse.json(
       { error: "Invalid section type" },
@@ -18,9 +18,7 @@ export async function GET(
     );
   }
 
-  const items = getContentBySection(
-    sectionType as "projects" | "specialities" | "thoughts"
-  );
+  const items = getContentBySection(sectionType);
 
   return NextResponse.json(items);
 }

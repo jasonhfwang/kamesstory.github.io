@@ -1,5 +1,6 @@
 ---
 title: All Advice is Bad
+currents: [instinct, self, systems]
 ---
 
 **All Advice is Bad** and it's your responsibility to parse what works for you. To do so, you must understand:
